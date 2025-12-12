@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pterodactyl Fisher - Catch the Fish!</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="menu" class="screen">
+            <h1 class="game-title">Pterodactyl Fisher</h1>
+            <div class="subtitle">Catch colorful fish in the tropical ocean!</div>
+            <div class="menu-buttons">
+                <button id="zen-mode-btn" class="menu-btn">
+                    <span class="btn-icon">🌊</span>
+                    <span class="btn-text">Zen Mode</span>
+                    <span class="btn-desc">Relax and catch fish</span>
+                </button>
+                <button id="adventure-mode-btn" class="menu-btn">
+                    <span class="btn-icon">🎯</span>
+                    <span class="btn-text">Adventure Mode</span>
+                    <span class="btn-desc">Fill your tummy!</span>
+                </button>
+            </div>
+            <div class="instructions">
+                <p><strong>How to play:</strong></p>
+                <p class="desktop-hint">Press <kbd>SPACE</kbd> to dive!</p>
+                <p class="mobile-hint">Tap the screen to dive!</p>
+            </div>
+            <div class="audio-setup" id="audio-setup">
+                <button id="setup-audio-btn" class="audio-btn">🔊 Enable Sound</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD Overlay -->
+        <div id="hud" class="hidden">
+            <div id="score-display">
+                <span class="score-label">Fish:</span>
+                <span id="score-value">0</span>
+            </div>
+            <div id="tummy-meter" class="hidden">
+                <span class="tummy-label">Tummy:</span>
+                <div class="tummy-bar">
+                    <div id="tummy-fill"></div>
+                </div>
+            </div>
+            <button id="pause-btn" class="hud-btn">⏸️</button>
+        </div>
+
+        <!-- Touch Controls (mobile) -->
+        <div id="touch-zone" class="hidden"></div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="screen hidden">
+            <h2>Paused</h2>
+            <div class="menu-buttons">
+                <button id="resume-btn" class="menu-btn small">▶️ Resume</button>
+                <button id="quit-btn" class="menu-btn small">🏠 Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Round Complete (Adventure Mode) -->
+        <div id="round-complete" class="screen hidden">
+            <h2>Tummy Full!</h2>
+            <div class="celebration">🎉</div>
+            <p>You caught <span id="round-fish-count">0</span> fish!</p>
+            <div class="menu-buttons">
+                <button id="next-round-btn" class="menu-btn small">Next Round ➡️</button>
+                <button id="round-menu-btn" class="menu-btn small">🏠 Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen hidden">
+            <div class="loader"></div>
+            <p>Loading sounds...</p>
+        </div>
+
+        <!-- Audio API Key Modal -->
+        <div id="api-key-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Enable Awesome Sounds!</h3>
+                <p>Enter your ElevenLabs API key for voice and music:</p>
+                <input type="password" id="api-key-input" placeholder="Your API key">
+                <div class="modal-buttons">
+                    <button id="save-api-key-btn" class="menu-btn small">Save</button>
+                    <button id="skip-audio-btn" class="menu-btn small secondary">Play Without Sound</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
